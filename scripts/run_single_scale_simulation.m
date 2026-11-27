@@ -95,6 +95,7 @@ switch lower(case_type)
     case 'crossing'
         % Dual-peak crossing seas at identical peak period
         Hm0_1 = 1.2; Hm0_2 = 1.2;
+        Hm0 = sqrt(Hm0_1^2 + Hm0_2^2); % Combined significant wave height
         Tp = 7.0;
         lambdap = (2*pi) / w2k((2*pi)/Tp);
         S1 = jonswap(w_vec, [Hm0_1 Tp]);
@@ -121,6 +122,7 @@ switch lower(case_type)
         % Wind-sea: Tp = 5s from 75 deg (broad)
         Hm0_swell = 1.5; Tp_swell = 12.0;
         Hm0_wind  = 1.5; Tp_wind  = 5.0;
+        Hm0 = sqrt(Hm0_swell^2 + Hm0_wind^2); % Combined significant wave height
         Tp = Tp_swell; % dominant period for normalization
         lambdap = (2*pi) / w2k((2*pi)/Tp);
         

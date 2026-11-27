@@ -69,17 +69,18 @@ def generate_suite_jobs(suite_id, waveFieldEns=30, particleEns=100):
         # 2A: Crossing Seas (60 deg and 90 deg)
         for cross in ['cross60', 'cross90']:
             for N in [4, 7]:
-                for scale_idx in range(1, 10):
+                for scale_idx in range(1, 12):
                     jobs.append(('crossing', cross, N, scale_idx, out_dir, waveFieldEns, particleEns))
 
         # 2B: Mixed Swell + Wind-Sea
         for N in [4, 7]:
-            for scale_idx in range(1, 10):
+            for scale_idx in range(1, 12):
                 jobs.append(('mixed', 'swell_wind', N, scale_idx, out_dir, waveFieldEns, particleEns))
 
         # 2C: High-Frequency Bimodal Spread (Ewans style)
-        for scale_idx in range(1, 10):
-            jobs.append(('bimodal', 'ewans', 7, scale_idx, out_dir, waveFieldEns, particleEns))
+        for N in [4, 7]:
+            for scale_idx in range(1, 12):
+                jobs.append(('bimodal', 'ewans', N, scale_idx, out_dir, waveFieldEns, particleEns))
 
     if suite_id in (3, 'all'):
         out_dir = os.path.join(DATA_DIR, "suite3_reference_benchmarks")
